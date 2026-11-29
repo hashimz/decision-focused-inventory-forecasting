@@ -63,3 +63,20 @@ The LightGBM quantile models are well calibrated, while the simple percentile ba
 3. **Forecasts:** LightGBM models trained for the median and for the 70/80/90/95% quantiles, compared with naive, moving-average and empirical-quantile baselines.
 4. **Decisions:** newsvendor ordering. Selling price is the product's weekly price, unit cost is a fixed fraction of price (the "cost ratio"), unsold stock has no value and unmet demand is lost. The target quantile for each cost ratio is 1 minus the cost ratio.
 5. **Evaluation:** rolling backtest with 4 test windows (13 weeks each, starting Jan, Apr, Jul and Oct 2011). Models are retrained on data before each window. Profit is reported as a percentage of the perfect-information profit.
+
+## Methodological note: a data-leakage correction
+
+An earlier version of the models used the current week's average price (revenue divided by units sold that week) as a feature. That value is computed from the demand being predicted, so it leaks information. Re-running with no price feature, or with only the previous week's price, lowered the LightGBM quantile profit by about 2 to 3 points (and worsened pinball loss, especially at the upper quantiles) but did not change the main conclusions. All results in this README use the previous week's price.
+
+## Price signal check
+
+Estimating how demand responds to price (a two-way fixed-effects log-log regression, product and week effects removed) gave elasticities between about -0.75 and -2.22 depending on how weekly price is defined (weighted-average, lagged, median or most common transaction price). The wide spread means the data does not support a single reliable elasticity, so the planned pricing step will treat elasticity as an uncertain parameter. The weighted-average price is mechanically linked to order size and is likely to overstate the effect.
+
+## Limitations
+
+- The dataset has no cost data, so the cost ratios are assumptions.
+- The data is from 2009 to 2011 and one UK online retailer, so the numbers should not be read as describing today's market. The goal is to study the method, and the code can be pointed at newer data.
+- The test span is about one year, and later windows reuse earlier data for training, so this is a rolling backtest and not independent experiments.
+- The model has no holding costs, no lead times, no order-size constraints, and prices are treated as given.
+- Price effects here are associations in observational data, not proven causal effects.
+- The notebook is kept in the order it was run. Its early cells use the same-week price as a feature, which leaks information (see the note at the top of the notebook). The corrected results reported here come from the leakage-check cell onward.
