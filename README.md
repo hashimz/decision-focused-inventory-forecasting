@@ -29,7 +29,7 @@ Main findings:
 - **Accuracy is not the same as decision quality.** The LightGBM median model earns only 54.9% of oracle profit at a 0.05 cost ratio, while the same model family trained for the 95% quantile earns 78.9%.
 - Much of the gain over naive and moving-average rules comes from ordering at the right quantile. The empirical-quantile baseline already captures a large part of it (74.3% at 0.05), and the LightGBM model adds a smaller but consistent improvement (about 2.6 to 4.6 points).
 
-- ## Forecast accuracy and calibration
+## Forecast accuracy and calibration
 
 Single split: trained on data before 6 June 2011, tested on the following 26 weeks (model uses the previous week's price).
 
