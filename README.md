@@ -49,13 +49,4 @@ Quantile forecasts: coverage is the share of weeks where demand stayed at or bel
 | Target | LightGBM coverage | LightGBM pinball | Empirical coverage | Empirical pinball |
 |---|---|---|---|---|
 | 0.50 | 0.535 | 16.40 | 0.533 | 16.86 |
-| 0.70 | 0.717 | 17.95 | 0.638 | 18.67 |
-| 0.80 | 0.811 | 16.94 | 0.728 | 17.88 |
-| 0.90 | 0.900 | 13.72 | 0.789 | 15.38 |
-| 0.95 | 0.946 | 10.40 | 0.806 | 13.07 |
-
-The LightGBM quantile models are well calibrated, while the simple percentile baseline under-covers at high targets (about 79% to 81% for the 90% and 95% targets), which would mean more stockouts than planned.
-
-## Method
-
-1. **Data:** UCI Online Retail II (about 1.07M transactions, Dec 2009 to Dec 2011), cleaned (returns, non-product codes, zero
+| 0.70 | 0.717 | 17.95 |
