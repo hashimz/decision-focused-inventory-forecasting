@@ -81,6 +81,46 @@ Estimating how demand responds to price (a two-way fixed-effects log-log regress
 - Price effects here are associations in observational data, not proven causal effects.
 - The notebook is kept in the order it was run. Its early cells use the same-week price as a feature, which leaks information (see the note at the top of the notebook). The corrected results reported here come from the leakage-check cell onward.
 
+## Joint pricing and inventory simulation (exploratory)
+
+Notebook: `02_joint_pricing_inventory.ipynb`
+
+Question: if a planner can change last week's price by -20% to +20% and chooses the price and the order quantity together, how much does the planner's assumed price elasticity matter?
+
+Setup:
+- Demand forecasts are the quantile forecasts (40% to 95%, previous week's price only) for the same 4 rolling windows (68,110 product-weeks). Each level is calibrated within 3 points of its target.
+- Demand at a price multiplier m is assumed to scale as m raised to the elasticity (constant elasticity). Elasticities tried: -0.75, -1.0 and -1.6, taken from the price signal check.
+- Unit cost is a fixed share of last week's price (0.05, 0.1, 0.2, 0.3). Price multipliers allowed: 0.8, 0.9, 1.0, 1.1, 1.2.
+- For each product-week the planner picks the price and order quantity with the highest expected profit under the assumed elasticity. Realized profit is then computed on actual demand rescaled with the true elasticity.
+- Profit index: 100 means keeping last week's price and ordering the matching quantile.
+
+Example, cost ratio 0.1 (rows: what the planner assumes, columns: how customers really behave):
+
+| Planner assumes | true -0.75 | true -1.0 | true -1.6 |
+|---|---|---|---|
+| -0.75 | 110.3 | 105.3 | 93.7 |
+| -1.0 | 110.3 | 105.4 | 94.1 |
+| -1.6 | 87.2 | 92.6 | 105.9 |
+
+Worst-case regret in points (best achievable index for each true elasticity minus the planner's index, worst over the true elasticities):
+
+| Cost ratio | assumes -0.75 | assumes -1.0 | assumes -1.6 |
+|---|---|---|---|
+| 0.05 | 16.8 | 16.8 | 17.9 |
+| 0.10 | 12.2 | 11.8 | 23.1 |
+| 0.20 | 4.0 | 3.3 | 18.3 |
+| 0.30 | 2.2 | 1.2 | 1.2 |
+
+Findings:
+- The assumed elasticity decides the direction of the price move. Planners assuming -0.75 or -1.0 raised the price by the full 20% in every product-week. A planner assuming -1.6 cut prices at low cost ratios (96% of product-weeks at the 0.05 ratio) and raised them at a 0.3 ratio.
+- A wrong belief is costly when stock is cheap: worst-case regret reaches 12 to 23 points at cost ratios 0.05 and 0.1, and only 1 to 2 points at 0.3.
+- Assuming -1.0 gave the lowest or tied-lowest worst-case regret at every cost ratio.
+
+Caveats:
+- This is a simulation. Demand at prices that were not charged is never observed, and the "true" elasticities are assumptions. Elasticity is assumed constant across products and price levels.
+- The profit indices are not estimates of achievable gains. With a constant elasticity of -1 or flatter, revenue always rises with price, so planners with that belief always choose the highest allowed price and the numbers depend on the plus or minus 20% limit. With a wider grid (0.8 to 1.5) these planners chose the top price in 100% of product-weeks.
+- A diagnostic check confirmed that expected profit from the quantile forecasts matches realized profit on rescaled demand to within about 1 point. Exploratory runs with narrower and wider price grids are kept in the notebook.
+
 ## Planned next steps
 
 - Joint pricing and inventory decisions that treat price elasticity as uncertain.
