@@ -80,3 +80,21 @@ Estimating how demand responds to price (a two-way fixed-effects log-log regress
 - The model has no holding costs, no lead times, no order-size constraints, and prices are treated as given.
 - Price effects here are associations in observational data, not proven causal effects.
 - The notebook is kept in the order it was run. Its early cells use the same-week price as a feature, which leaks information (see the note at the top of the notebook). The corrected results reported here come from the leakage-check cell onward.
+
+## Planned next steps
+
+- Joint pricing and inventory decisions that treat price elasticity as uncertain.
+- Robustness checks under stronger demand shifts.
+- Extension to causal/uplift modeling for promotions.
+
+## Reproduce
+
+1. Open the notebook `01_forecasting_and_newsvendor.ipynb` in Google Colab.
+2. Download the dataset in the notebook with:
+   `wget "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip"`
+3. Run the cells in order. A free Colab runtime is enough (no GPU needed).
+
+## Data and license
+
+Dataset: Chen, D. (2012). Online Retail II. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D (CC BY 4.0).
+Code: MIT License.
